@@ -1,0 +1,8 @@
+paso,n_restantes,n_removidos,descripcion
+0,1903,0,Registros crudos (snapshot GBIF)
+1,1757,146,Sin NA en longitude/latitude
+2,1712,45,"Sin coordenadas (0, 0)"
+3,1703,9,Dentro del polígono de distribución (sur Atacama – norte Los Lagos)
+4,168,1535,Sin duplicados exactos de coordenadas
+5,150,18,Una presencia por píxel (ambiente preliminar 2.5 km)
+6,150,0,Dentro de celdas válidas del polígono (marco background)

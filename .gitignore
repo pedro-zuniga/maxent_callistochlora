@@ -11,13 +11,26 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Datos raster muy pesados (dejar enlace en README si no se suben)
-# Descomenta si decides no versionar los .tif:
-# datos/variables/*.tif
-# datos/aplicado/*.tif
-# resultados/mapas/*.tif
+# Credenciales GEE
+datos/ee-oauth.json
+datos/.gee_credentials
 
-# Video del entregable (suele ser muy pesado; deja el enlace en el README)
+# Caches y rasters pesados (regenerables con scripts/descargar_ambiente.R)
+datos/_wc/
+datos/_srtm/
+datos/_lc/
+datos/_elev/
+datos/_wrld/
+datos/_gee/
+datos/_zenodo/
+datos/suelo/
+datos/dem_fino.tif
+datos/topo.tif
+datos/variables/*.tif
+datos/aplicado/*.tif
+resultados/mapas/*.tif
+
+# Video del entregable
 *.mp4
 *.mov
 *.avi

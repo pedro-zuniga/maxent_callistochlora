@@ -31,12 +31,24 @@ Orden de ejecución
       Salida:   datos/presencias/presencias_limpias.csv
                 resultados/figuras/mapa_presencias.png
 
+     (opcional, fuera del pipeline numerado)
+     scripts/descargar_ambiente.R
+      Descarga variables a la carpeta datos/ (geodata + opcional GEE y Zenodo).
+      Cuadro de confirmación antes de bajar. Ver datos/CREDENCIALES_GEE.txt.
+      Entrada:  presencias limpias; EARTHENGINE_PROJECT si usas GEE (NDVI/SAVI).
+      Fuentes:  WorldClim, SRTM/topo, WorldCover; GEE Sentinel-2; CLSoilMaps
+                https://zenodo.org/records/7464210 (recorte al polígono de 01).
+      Salida:   datos/variables/env_candidatas.tif (todas las capas; filtrar después)
+                datos/_gee/, datos/suelo/, caches _wc/_srtm/_lc/_zenodo/
+      Corre una vez (o al cambiar marco/resolución), luego paso 02.
+
 02  scripts/02_variables.R
-      Prepara variables ambientales y revisa colinealidad (Entrega 2).
-      Entrada:  datos/variables/  (rasters .tif)
-      Salida:   datos/variables/stack_analisis.tif (o capa por variable)
+      Alinea candidatas y mide colinealidad. Aún no filtra.
+      Entrada:  datos/variables/env_candidatas.tif
+      Salida:   datos/variables/stack_candidatas.tif
                 resultados/tablas/colinealidad.csv
                 resultados/figuras/mapas_variables.png
+      Después: elige capas y guarda datos/variables/stack_analisis.tif (set final).
 
 03  scripts/03_set_analisis.R
       Define área de estudio, background y partición train/test (Evaluación 1).

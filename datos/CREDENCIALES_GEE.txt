@@ -1,0 +1,30 @@
+Google Earth Engine — NDVI y SAVI (scripts/descargar_ambiente.R)
+================================================================
+
+En esta máquina quedó scripts/config_gee.R:
+  Python 3.12 del sistema + proyecto mapbiomas-chile
+  (mismas credenciales que geeViz: ~/.config/earthengine/).
+
+1. Proyecto GCP
+   - Crea o usa un proyecto con Earth Engine habilitado.
+   - En RStudio / .Renviron define:
+       EARTHENGINE_PROJECT=tu-proyecto-gcp
+
+2. Autenticación (elige una)
+   a) Interactiva (recomendada la primera vez):
+        install.packages("rgee")
+        rgee::ee_install_upgrade()
+        rgee::ee_Initialize(project = "tu-proyecto-gcp")
+      Sigue el enlace del navegador y autoriza la cuenta.
+
+   b) Archivo local (si ya exportaste credenciales OAuth):
+        Copia el JSON a:  datos/ee-oauth.json
+        (opcional) EARTHENGINE_CREDENTIALS=datos/ee-oauth.json
+
+3. No versionar tokens
+   - datos/ee-oauth.json está en .gitignore.
+   - No pegues tokens en scripts ni en el informe.
+
+4. Paquetes
+   - rgee depende de reticulate / Python según la instalación;
+     sigue las indicaciones de install.packages("rgee").

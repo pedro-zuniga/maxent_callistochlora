@@ -16,13 +16,15 @@ if (!file.exists(pres_path)) {
 pres <- readr::read_csv(pres_path, show_col_types = FALSE)
 
 stack_path <- "datos/variables/stack_analisis.tif"
-if (file.exists(stack_path)) {
-  vars <- terra::rast(stack_path)
-} else {
-  tifs <- list.files("datos/variables", pattern = "\\.tif$", full.names = TRUE)
-  if (length(tifs) == 0) stop("Faltan variables en datos/variables/.")
-  vars <- terra::rast(tifs)
+if (!file.exists(stack_path)) {
+  stop(
+    "Falta ", stack_path, " (set FINAL de variables).\n",
+    "Orden: descargar_ambiente.R → 02_variables.R (colinealidad) → ",
+    "filtrar capas → guardar stack_analisis.tif → este script.\n",
+    "No uses env_candidatas.tif ni stack_candidatas.tif para modelar."
+  )
 }
+vars <- terra::rast(stack_path)
 
 # Partición 70/30 (ajusta a tu Entrega)
 set.seed(123)

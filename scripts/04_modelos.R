@@ -17,12 +17,15 @@ bg    <- readr::read_csv("datos/presencias/background.csv", show_col_types = FAL
 stack_path <- "datos/variables/stack_analisis.tif"
 if (!file.exists(stack_path)) stop("Falta ", stack_path, ". Corre scripts/02_variables.R")
 vars <- terra::rast(stack_path)
+names(vars) <- make.names(names(vars), unique = TRUE)
 
 # Extraer valores ambientales
 coords_p <- as.matrix(train[, c("longitude", "latitude")])
 coords_a <- as.matrix(bg[, c("longitude", "latitude")])
-env_p <- terra::extract(vars, coords_p, ID = FALSE)
-env_a <- terra::extract(vars, coords_a, ID = FALSE)
+env_p <- terra::extract(vars, coords_p)
+env_a <- terra::extract(vars, coords_a)
+if ("ID" %in% names(env_p)) env_p$ID <- NULL
+if ("ID" %in% names(env_a)) env_a$ID <- NULL
 
 dat <- rbind(
   data.frame(pa = 1, env_p),

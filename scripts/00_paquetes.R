@@ -4,6 +4,7 @@
 
 paquetes <- c(
   "terra",
+  "geodata",
   "sf",
   "dplyr",
   "readr",
@@ -15,11 +16,13 @@ paquetes <- c(
   "corrplot"
 )
 
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+
 instalar_si_falta <- function(pkgs) {
   faltan <- pkgs[!pkgs %in% rownames(installed.packages())]
   if (length(faltan) > 0) {
     message("Instalando: ", paste(faltan, collapse = ", "))
-    install.packages(faltan, dependencies = TRUE)
+    install.packages(faltan, dependencies = TRUE, repos = "https://cloud.r-project.org")
   }
 }
 
