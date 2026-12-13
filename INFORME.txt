@@ -1,0 +1,11 @@
+Placeholder del informe escrito
+===============================
+Reemplaza este archivo por informe.pdf (Arial o Times 12, interlineado simple,
+márgenes 2,5 cm), con:
+
+  Portada · Resumen (250 palabras) · Índice · Introducción · Objetivos ·
+  Metodología (máx. 4 p.) · Resultados y discusión (máx. 4 p.) ·
+  Conclusiones · Bibliografía · Anexo obligatorio: uso de IA
+
+El video (máx. 5 min, .mp4 o enlace) también forma parte del entregable;
+si el archivo es pesado, deja el enlace en README.txt.

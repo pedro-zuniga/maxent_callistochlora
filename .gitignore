@@ -1,0 +1,23 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Temporales y sistema
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Datos raster muy pesados (dejar enlace en README si no se suben)
+# Descomenta si decides no versionar los .tif:
+# datos/variables/*.tif
+# datos/aplicado/*.tif
+# resultados/mapas/*.tif
+
+# Video del entregable (suele ser muy pesado; deja el enlace en el README)
+*.mp4
+*.mov
+*.avi
